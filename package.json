@@ -1,8 +1,8 @@
 {
-  "name": "your_extension_id",
+  "name": "booru4vistava",
   "version": "1.0.0",
-  "author": "YOUR NAME",
-  "description": "YOUR DESCRIPTION",
+  "author": "dankjak",
+  "description": "Booru-based image board integration for Vistava",
   "license": "GPL-3.0-or-later",
   "type": "module",
   "scripts": {
