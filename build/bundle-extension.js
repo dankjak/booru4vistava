@@ -1,16 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import { pack } from '7zip-min';
+import { pack, cmd } from '7zip-min';
 import { existsSync, rmSync } from "fs";
 import { cp, mkdir, rm, rmdir } from 'fs/promises';
 import { join } from "path";
 
-const sourceDirectory = "Sources";
+const sourceDirectory = process.argv[2];
+const extensionIdentifier = process.argv[3];
+   
 const outputDirectory = "dist";
 const extensionBundleFileExtension = "vex.zip";
 
 try {
-   let extensionIdentifier = (process.env["npm_package_name"] ?? "").trim();
    let extensionVersion = (process.env["npm_package_version"] ?? "").trim();
 
    if (extensionIdentifier.length === 0) {
@@ -62,7 +63,8 @@ try {
 
       // Add the actual extension files into the bundle
       await pack(join("..", expectedExtensionDefinitionFilePath), join("..", extensionBundleTargetFilePath));
-      await pack(join("..", expectedExtensionSourceDirectoryPath), join("..", extensionBundleTargetFilePath));
+      // Add "-l" to resolve the symbolic link (might not work on Windows though)
+      await cmd(["a", "-l", join("..", extensionBundleTargetFilePath), join("..", expectedExtensionSourceDirectoryPath)]);
 
       // Add the package.json/README.md file into the bundle (using the temporary "dist/tmp" directory)
       process.chdir(join("..", outputDirectory));
