@@ -1,64 +1,108 @@
-# Vistava Extension Template
+# booru4vistava
 
-This repository contains a template that can be used as a starting point for new extensions for Vistava 1.1.2 or newer. Before starting with this template, it is recommended to read the [Vistava developer documentation](https://vistava.net/docs.html#/6-development) or look at the implementation of existing extensions (such as [SMK-Vistava](https://github.com/bauermaximilian/SMK-Vistava)).
+This repository contains extensions that allow viewing content from various Booru-based image boards in [Vistava](https://vistava.net/). The following sites are currently supported:
+- danbooru.donmai.us
 
-## How to use this template
+## Installation
 
-0. Make sure you have **node.js** (version 26 or newer) and **npm** (version 12 or newer) installed.
-1. Click the "Use this template" button in the top-right corner of the GitHub page, then "Create a new repository", and follow the steps on the screen.
-2. Clone your new repository _including_ the submodules
-   ```bash
-   git clone --recurse-submodules https://github.com/YOUR_USERNAME/YOUR_EXTENSION.git
-   ```
-3. Decide on a **unique extension ID** that consists only of lowercase letters, numbers, and underscores (e.g. `smk` or `website123`).
-4. Open the `package.json` and edit the following properties:
-   - `"name"`: The unique extension ID of your extension (from step 3)
-   - `"author"`: Your name (or username)
-   - `"version"`: The version of your extension
-   - `"description"`: A short description of your extension
-   
-   Note that the values of these fields will be used by the build script. The remaining fields can be left as they are.
+To install any of the extensions, go to the Releases page and download the most recent extension bundle(s) of your choice. Then open Vistava and click on "Install extension..." in the application menu. Select the file you just downloaded and confirm. The installation should be confirmed shortly after. If you want to customize the installation (e.g. add custom shortcuts, add username/API keys...), click "Yes" on the confirmation dialog (and read further below on how to edit the configuration correctly). Otherwise, click "No". Then, restart the application, and the extension should appear on the start page of the application.
+ 
+## Privacy and safety
 
-5. Rename the main module file under `Sources/your_extension_id/SourceYourExtension.js` to something that fits your project (e.g. `SourceSMK.js` or `SourceWebsite123.js`).
-6. Rename the parent `your_extension_id` folder in the `/Sources` directory to **exactly** match your extension ID (e.g. `smk` or `website123`).
-7. Rename the `your_extension_id.source.json` file so it starts with your **exact extension ID**, followed by `.source.json` (e.g. `smk.source.json` or `website123.source.json`), then open that `.source.json` file.
-8. Change the value of the `"moduleFileName"` field to the new path of the main module file, relative to the `.source.json` file (e.g. `"smk/SourceSMK.js"` or `"website123/SourceWebsite123.js"`).
-9. Change the value of the `"name"` field to the name of the extension that should be displayed in Vistava, which can be different from the `extensionId` (e.g. `"National Gallery of Denmark"` or `"Website123.net"`).
-10. Save your changes.
-11. Implement your extension, starting with the main module file (from steps 5 and 8) - you can create more files, but all of them _must_ be inside the extension subfolder (from step 6).
+This extension doesn't collect or share any of your user data and only communicates with the host specified in the configuration files (as in, it only talks to the websites where it pulls the images and videos from). Feel free to have AI review the code in this repository to be sure it's safe and doesn't do anything evil. Unless you consider displaying porn evil. Because the extensions might do that.
 
-## How to "build" the extension
-If you have not done so already, run `npm install` once from your repository root to install the required dependencies.
+## Configuration
 
-Then run `npm run build` - when everything is configured correctly, this creates an extension bundle with the extension ID, version, and correct file extension under the `/dist` folder. This is the file you can distribute to users and install inside Vistava.
+After installing an extension, you have the option to customize the behaviour by editing the configuration file with a JSON editor of your choice, for example [notepad++](https://notepad-plus-plus.org/).
 
-**Note:** The build script copies `package.json` and `README.md` into the extension bundle. Although Vistava does not use these files, users can use them to find information about the extension's author and license.
+If you want to edit the configuration file some time afterwards, click on "Open settings folder" in the application menu, then navigate into the "include" and then the "Sources" subfolder - there, you'll see the configuration file of each installed extension. Open it with a JSON editor and you can change it as you wish. If you mess the file up, you can just reinstall the extension. Just don't create any copies of any files inside that "Sources" directory.
 
-## Development recommendations
+The following example is the configuration file of the "danbooru" extension, annotated with comments to explain each field:
 
-It is highly recommended to use an IDE (like VS Code) that supports type-checking JavaScript files (using the type annotations in the `vistava.js` library and the `jsconfig.json` file in this repository root) - this gives you an experience similar to coding in TypeScript, with the benefit that the files can be loaded right into Vistava (or any modern web browser) without transpilation.
-
-To quickly test and debug your code, you can create a symbolic link from the "Sources" directory to the Vistava settings directory (under `include`), replacing the existing "Sources" directory there with the symbolic link. Then, run Vistava with the `--debug-mode` flag to open the Chromium developer tools at startup. Refresh Vistava (with the **Refresh** button) to reload any changes to your extension.
-
-Of course, before deploying the extension to users, make sure to test importing the extension package at least once. It is also recommended to provide users with short documentation explaining whether they should make changes to the configuration file and how (and that they might need a compatible editor like Notepad++ for this).
-
-## Licensing your extension
-
-Vistava, `vistava.js`, and this repository are all under the GPL-3.0 license. This means that your extension also needs to use that license (because that's how the GPL works) or a license compatible with GPL-3.0.
-
-If you decide to license your extension under GPL-3.0, I recommend adding the following comment at the start of every source file:
-
-```js
-// SPDX-License-Identifier: GPL-3.0-or-later
+```jsonc
+// This is an annotated example configuration. The actual configuration file must not contain 
+// any comments, as this isn't allowed in JSON.
+{
+   // The relative path of the main source code file. Do not edit this.
+   "moduleFileName": "danbooru/SourceDanbooru.js",
+   // The actual configuration of the extension. 
+   // You may edit the contents inside the curly braces.
+   "configuration": {
+      // The label of the extension (as shown in Vistava) - 
+      "name": "danbooru",
+      // The hostname (not URL!) where the extension pulls the content from. 
+      // You could change this to the hostname of a mirror if the page becomes unavailable.
+      "hostname": "danbooru.donmai.us",
+      // The username/user ID and API key to be used. Can be left empty to browse anonymously, 
+      // but certain features might be missing or restricted.
+      "authentication": {
+         "user": "",
+         "apiKey": ""
+      },
+      // Defines shortcuts which are displayed on the main screen. You can add or remove 
+      // them (within the square brackets) as you like.
+      "shortcuts": [
+         // Each shortcut has the following structure of "label", "query" and "hidden", 
+         // must be enclosed in curly braces, and - unless it's the last entry - 
+         // have a trailing comma after the braces.
+         {
+            // This is the label displayed in Vistava.
+            "label": "Genshin Impact",
+            // This is the search query, consisting of tags or meta-tags 
+            // (like for sorting or filtering).
+            "query": "genshin_impact",
+            // Set this to true (without quotes) to hide the entry in Vistava, or false 
+            // to display it normally on the main page.
+            "hidden": false
+         },
+         {
+            "label": "Search...",
+            // To open a dialog for custom search input, use the %user% variable. 
+            // You can add more tags/meta-tags before or after, the variable will basically 
+            // be replaced in the app with whatever you type into the search box.
+            "query": "%user%",
+            "hidden": false
+         },
+         {
+            "label": "Favorites",
+            // If your favorites are public (or if they are private and you added your 
+            // authentication information above), you can replace YOUR_USERNAME with your 
+            // username (e.g. "fav:blerhg") to see your favorites.
+            "query": "ordfav:YOUR_USERNAME",
+            "hidden": true
+         },
+         {
+            "label": "Highest score",
+            // As described above, you may also use booru-style meta-tags for sorting and 
+            // filtering and combine them with other queries, as you would when using 
+            // the original website.
+            "query": "rating:general order:score",
+            "hidden": false
+         }
+      ],
+      // This is the query that is used for the main page - its content is shown below 
+      // the shortcuts. The default one here makes it that only safe-for-work content 
+      // is displayed - an empty string ("") would show everything though.
+      "homeQuery": "rating:general",
+      // Any items that have the tags listed in the following (each separated by a 
+      // single space) are automatically filtered out and won't be displayed. 
+      // Don't use meta-tags here.
+      "blacklist": "death"
+   }
+}
 ```
 
-Your extension documentation (for example, `README.md`) should also contain a "License" section with the typical copyright information and GPL license notice, as shown below.
+Again, the comments inside the example above **must not** be copied into the actual configuration file and are just for explanation purposes. Valid JSON files must not contain comments, trailing commas and have various other requirements to be valid. If unsure, use a JSON editor with syntax highlighting or put your configuration file into a [JSON syntax checker](https://jsonchecker.com/) before saving your changes.
 
-**Note:** The instructions above summarize the most important steps and do not constitute legal advice. Properly licensing your work under the GPL might require additional steps.
+## Developer information
+
+This repository is based on the [Vistava Extension Template](https://github.com/bauermaximilian/Vistava.Extension) with a few adjustments on the bundle script to allow for deploying multiple extensions reusing some code that would have to be duplicated otherwise. For this, a symlink to the `Shared/Booru/Booru` directory is created into each extension's "Sources" directory. Make sure your GIT is configured to support checking out symlinks properly (`core.symlinks` must have the default value `true`) and your file system must support it (sorry, FAT32 fans).
+
+The `bundle-extension.js` script was changed so that 7-zip would actually resolve the symlinks - some StackOverflow posts suggest that this might not be supported on Windows. If the build script fails, try using WSL or MSYS.
 
 # License
 
-Copyright (C) 2020-2026 Maximilian Bauer
+Copyright (C) 2026 dankjak
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -72,3 +116,9 @@ GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+## Third-party licenses
+
+- [Vistava Extension Template](https://github.com/bauermaximilian/Vistava.Extension) (under the [GNU General Public License (GPL) version 3](https://www.gnu.org/licenses/gpl-3.0.html))
+- [7zip-min](https://www.npmjs.com/package/7zip-min) (under the MIT license)
+- [vistava.js](https://github.com/bauermaximilian/vistava.js) (under the [GNU General Public License (GPL) version 3](https://www.gnu.org/licenses/gpl-3.0.html))

@@ -1,0 +1,30 @@
+{
+   "moduleFileName": "danbooru/SourceDanbooru.js",
+   "configuration": {
+      "name": "danbooru",
+      "hostname": "danbooru.donmai.us",
+      "authentication": {
+         "user": "",
+         "apiKey": ""
+      },
+      "shortcuts": [
+         {
+            "label": "Search...",
+            "query": "%user%",
+            "hidden": false
+         },
+         {
+            "label": "Favorites",
+            "query": "ordfav:YOUR_USERNAME",
+            "hidden": true
+         },
+         {
+            "label": "Highest score",
+            "query": "order:score",
+            "hidden": false
+         }
+      ],
+      "homeQuery": "rating:general",
+      "blacklist": ""
+   }
+}

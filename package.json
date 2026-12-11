@@ -6,7 +6,8 @@
   "license": "GPL-3.0-or-later",
   "type": "module",
   "scripts": {
-    "build": "node ./build/bundle-extension.js"
+    "build": "npm run build-danbooru",
+    "build-danbooru": "node ./build/bundle-extension.js SourceDanbooru danbooru"
   },
   "devDependencies": {
     "7zip-min": "^3.0.1"
