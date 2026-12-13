@@ -2,6 +2,7 @@
 
 This repository contains extensions that allow viewing content from various Booru-based image boards in [Vistava](https://vistava.net/). The following sites are currently supported:
 - danbooru.donmai.us
+- e621.net
 
 ## Installation
 
