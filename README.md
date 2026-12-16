@@ -6,6 +6,14 @@ A collection of Vistava extensions for letting you browse the following booru-st
 - e621.net **(18+)**
 - e926.net 
 
+## Screenshots
+
+### Danbooru
+![Screenshot of danbooru extension](/assets/screenshot_danbooru.png)
+
+### e621.net
+![Screenshot of e621.net extension](/assets/screenshot_e621.png)
+
 ## Installation
 
 Grab the extension bundle you want from the Releases page.
@@ -119,7 +127,6 @@ For this to work, the `Shared/Booru/Booru` directory is symlinked into each exte
 git config core.symlinks true
 ```
 
-Your file system must also support symlinks. If symlink support is unavailable—for example on FAT32—building may require a different setup.
 
 The `bundle-extension.js` script includes handling for 7-Zip resolving symlinks. Symlink support is not always reliable on Windows, so WSL or MSYS is the recommended fallback if the build script fails.
 
