@@ -1,14 +1,15 @@
 {
   "name": "booru4vistava",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": "dankjak",
   "description": "Booru-based image board integration for Vistava",
   "license": "GPL-3.0-or-later",
   "type": "module",
   "scripts": {
-    "build": "npm run build-danbooru && npm run build-e621",
+    "build": "npm run build-e621 && npm run build-e926 && npm run build-danbooru",
     "build-danbooru": "node ./build/bundle-extension.js SourceDanbooru danbooru",
-    "build-e621": "node ./build/bundle-extension.js SourceE621 e621"
+    "build-e621": "node ./build/bundle-extension.js SourceE621 e621",
+    "build-e926": "node ./build/bundle-extension.js SourceE926 e926"
   },
   "devDependencies": {
     "7zip-min": "^3.0.1"

@@ -1,0 +1,35 @@
+{
+   "moduleFileName": "e926/SourceE621.js",
+   "configuration": {
+      "name": "e926",
+      "hostname": "e926.net",
+      "authentication": {
+         "user": "",
+         "apiKey": ""
+      },
+      "shortcuts": [
+         {
+            "label": "Search...",
+            "query": "%user%",
+            "hidden": false
+         },
+         {
+            "label": "Favorites",
+            "query": "fav:YOUR_USERNAME",
+            "hidden": true
+         },
+         {
+            "label": "Hot",
+            "query": "order:hot",
+            "hidden": false
+         },
+         {
+            "label": "Highest score",
+            "query": "order:score",
+            "hidden": false
+         }
+      ],
+      "homeQuery": "",
+      "blacklist": ""
+   }
+}

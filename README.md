@@ -4,6 +4,7 @@ A collection of Vistava extensions for letting you browse the following booru-st
 
 - danbooru.donmai.us **(18+)**
 - e621.net **(18+)**
+- e926.net 
 
 ## Installation
 
