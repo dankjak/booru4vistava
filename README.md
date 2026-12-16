@@ -1,125 +1,139 @@
 # booru4vistava
 
-This repository contains extensions that allow viewing content from various Booru-based image boards in [Vistava](https://vistava.net/). The following sites are currently supported:
-- danbooru.donmai.us
-- e621.net
+A collection of Vistava extensions for letting you browse the following booru-style image boards in [Vistava](https://vistava.net/):
+
+- danbooru.donmai.us **(18+)**
+- e621.net **(18+)**
 
 ## Installation
 
-To install any of the extensions, go to the Releases page and download the most recent extension bundle(s) of your choice. Then open Vistava and click on "Install extension..." in the application menu. Select the file you just downloaded and confirm. The installation should be confirmed shortly after. If you want to customize the installation (e.g. add custom shortcuts, add username/API keys...), click "Yes" on the confirmation dialog (and read further below on how to edit the configuration correctly). Otherwise, click "No". Then, restart the application, and the extension should appear on the start page of the application.
- 
+Grab the extension bundle you want from the Releases page.
+
+1. Open Vistava.
+2. Open the application menu and choose **Install extension...**.
+3. Select the downloaded bundle and confirm.
+4. If Vistava offers to customize the install, choose:
+   - **Yes** if you want to add shortcuts or authentication details now.
+   - **No** if you prefer to use the defaults and configure things later.
+5. Restart Vistava. The extension should appear on the start page.
+
 ## Privacy and safety
 
-This extension doesn't collect or share any of your user data and only communicates with the host specified in the configuration files (as in, it only talks to the websites where it pulls the images and videos from). Feel free to have AI review the code in this repository to be sure it's safe and doesn't do anything evil. Unless you consider displaying porn evil. Because the extensions might do that.
+These extensions do not collect or share your user data. They communicate only with hosts specified in their configuration files, meaning the booru websites used to retrieve images and videos. The full source code is here for review (by yourself or an AI).
+
+One small warning: some of these extensions can display adult content. If that is not something you want to see, use the available blacklist feature, filtering metatags, or stick to sources that don't have this kind of content.
 
 ## Configuration
 
-After installing an extension, you have the option to customize the behaviour by editing the configuration file with a JSON editor of your choice, for example [notepad++](https://notepad-plus-plus.org/).
+After installation, you can customize each extension by editing its JSON configuration file. A standard JSON editor such as [Notepad++](https://notepad-plus-plus.org/) is a good fit.
 
-If you want to edit the configuration file some time afterwards, click on "Open settings folder" in the application menu, then navigate into the "include" and then the "Sources" subfolder - there, you'll see the configuration file of each installed extension. Open it with a JSON editor and you can change it as you wish. If you mess the file up, you can just reinstall the extension. Just don't create any copies of any files inside that "Sources" directory.
+To find an existing configuration later:
 
-The following example is the configuration file of the "danbooru" extension, annotated with comments to explain each field:
+1. Open Vistava's application menu.
+2. Choose **Open settings folder**.
+3. Enter the `include` directory, then the `Sources` directory.
+4. Open the relevant extension configuration file in your JSON editor.
+
+You may reinstall an extension to replace a damaged configuration. Please do not create copies of files in the `Sources` directory or Vistava might crap itself.
+
+### Danbooru configuration example
+
+The following is an annotated example for the Danbooru extension:
 
 ```jsonc
-// This is an annotated example configuration. The actual configuration file must not contain 
-// any comments, as this isn't allowed in JSON.
+// This is an annotated example. The real configuration file must not contain comments,
+// as comments are not valid in JSON.
 {
-   // The relative path of the main source code file. Do not edit this.
-   "moduleFileName": "danbooru/SourceDanbooru.js",
-   // The actual configuration of the extension. 
-   // You may edit the contents inside the curly braces.
-   "configuration": {
-      // The label of the extension (as shown in Vistava) - 
-      "name": "danbooru",
-      // The hostname (not URL!) where the extension pulls the content from. 
-      // You could change this to the hostname of a mirror if the page becomes unavailable.
-      "hostname": "danbooru.donmai.us",
-      // The username/user ID and API key to be used. Can be left empty to browse anonymously, 
-      // but certain features might be missing or restricted.
-      "authentication": {
-         "user": "",
-         "apiKey": ""
+  // Relative path to the extension's main source file. Leave this alone.
+  "moduleFileName": "danbooru/SourceDanbooru.js",
+
+  // Extension settings live in this object.
+  "configuration": {
+    // Name displayed in Vistava.
+    "name": "danbooru",
+
+    // Hostname only—not a full URL.
+    // This may be changed to an available mirror if needed.
+    "hostname": "danbooru.donmai.us",
+
+    // Optional user ID and API key. Empty values allow anonymous browsing,
+    // though some features may be unavailable or restricted.
+    "authentication": {
+      "user": "",
+      "apiKey": ""
+    },
+
+    // Shortcuts shown on the main screen.
+    "shortcuts": [
+      {
+        // Text shown for this shortcut.
+        "label": "Genshin Impact",
+        // Booru search tags or meta-tags.
+        "query": "genshin_impact",
+        // true hides the shortcut; false shows it.
+        "hidden": false
       },
-      // Defines shortcuts which are displayed on the main screen. You can add or remove 
-      // them (within the square brackets) as you like.
-      "shortcuts": [
-         // Each shortcut has the following structure of "label", "query" and "hidden", 
-         // must be enclosed in curly braces, and - unless it's the last entry - 
-         // have a trailing comma after the braces.
-         {
-            // This is the label displayed in Vistava.
-            "label": "Genshin Impact",
-            // This is the search query, consisting of tags or meta-tags 
-            // (like for sorting or filtering).
-            "query": "genshin_impact",
-            // Set this to true (without quotes) to hide the entry in Vistava, or false 
-            // to display it normally on the main page.
-            "hidden": false
-         },
-         {
-            "label": "Search...",
-            // To open a dialog for custom search input, use the %user% variable. 
-            // You can add more tags/meta-tags before or after, the variable will basically 
-            // be replaced in the app with whatever you type into the search box.
-            "query": "%user%",
-            "hidden": false
-         },
-         {
-            "label": "Favorites",
-            // If your favorites are public (or if they are private and you added your 
-            // authentication information above), you can replace YOUR_USERNAME with your 
-            // username (e.g. "fav:blerhg") to see your favorites.
-            "query": "ordfav:YOUR_USERNAME",
-            "hidden": true
-         },
-         {
-            "label": "Highest score",
-            // As described above, you may also use booru-style meta-tags for sorting and 
-            // filtering and combine them with other queries, as you would when using 
-            // the original website.
-            "query": "rating:general order:score",
-            "hidden": false
-         }
-      ],
-      // This is the query that is used for the main page - its content is shown below 
-      // the shortcuts. The default one here makes it that only safe-for-work content 
-      // is displayed - an empty string ("") would show everything though.
-      "homeQuery": "rating:general",
-      // Any items that have the tags listed in the following (each separated by a 
-      // single space) are automatically filtered out and won't be displayed. 
-      // Don't use meta-tags here.
-      "blacklist": "death"
-   }
+      {
+        "label": "Search...",
+        // %user% is replaced with text entered in Vistava's search dialog.
+        "query": "%user%",
+        "hidden": false
+      },
+      {
+        "label": "Favorites",
+        // Public favorites, or private favorites with authentication configured,
+        // can use a username such as "fav:blerhg".
+        "query": "ordfav:YOUR_USERNAME",
+        "hidden": true
+      },
+      {
+        "label": "Highest score",
+        // Booru-style sorting and filtering tags can be combined normally.
+        "query": "rating:general order:score",
+        "hidden": false
+      }
+    ],
+
+    // Search applied to the main page.
+    // This example limits the feed to safe-for-work content.
+    // An empty string ("") would remove this filter.
+    "homeQuery": "rating:general",
+
+    // Space-separated tags to filter out automatically.
+    // Do not use meta-tags in this field.
+    "blacklist": "death"
+  }
 }
 ```
 
-Again, the comments inside the example above **must not** be copied into the actual configuration file and are just for explanation purposes. Valid JSON files must not contain comments, trailing commas and have various other requirements to be valid. If unsure, use a JSON editor with syntax highlighting or put your configuration file into a [JSON syntax checker](https://jsonchecker.com/) before saving your changes.
+Again: do not copy the comments into the actual configuration file. Valid JSON cannot contain comments or trailing commas, and the JSON checker in your editor or a [JSON syntax checker](https://jsonchecker.com/) can help catch mistakes before you save.
 
 ## Developer information
 
-This repository is based on the [Vistava Extension Template](https://github.com/bauermaximilian/Vistava.Extension) with a few adjustments on the bundle script to allow for deploying multiple extensions reusing some code that would have to be duplicated otherwise. For this, a symlink to the `Shared/Booru/Booru` directory is created into each extension's "Sources" directory. Make sure your GIT is configured to support checking out symlinks properly (`core.symlinks` must have the default value `true`) and your file system must support it (sorry, FAT32 fans).
+This repository is based on the [Vistava Extension Template](https://github.com/bauermaximilian/Vistava.Extension), with adjustments to the bundling script so multiple extensions can share code instead of keeping separate copies for every build.
 
-The `bundle-extension.js` script was changed so that 7-zip would actually resolve the symlinks - some StackOverflow posts suggest that this might not be supported on Windows. If the build script fails, try using WSL or MSYS.
+For this to work, the `Shared/Booru/Booru` directory is symlinked into each extension's `Sources` directory. Configure Git to preserve symlinks:
+
+```bash
+git config core.symlinks true
+```
+
+Your file system must also support symlinks. If symlink support is unavailable—for example on FAT32—building may require a different setup.
+
+The `bundle-extension.js` script includes handling for 7-Zip resolving symlinks. Symlink support is not always reliable on Windows, so WSL or MSYS is the recommended fallback if the build script fails.
 
 # License
 
 Copyright (C) 2026 dankjak
 
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
 
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <https://www.gnu.org/licenses/>.
+You should have received a copy of the GNU General Public License along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 ## Third-party licenses
 
-- [Vistava Extension Template](https://github.com/bauermaximilian/Vistava.Extension) (under the [GNU General Public License (GPL) version 3](https://www.gnu.org/licenses/gpl-3.0.html))
-- [7zip-min](https://www.npmjs.com/package/7zip-min) (under the MIT license)
-- [vistava.js](https://github.com/bauermaximilian/vistava.js) (under the [GNU General Public License (GPL) version 3](https://www.gnu.org/licenses/gpl-3.0.html))
+- [Vistava Extension Template](https://github.com/bauermaximilian/Vistava.Extension) — GNU General Public License (GPL), version 3
+- [7zip-min](https://www.npmjs.com/package/7zip-min) — MIT License
+- [vistava.js](https://github.com/bauermaximilian/vistava.js) — GNU General Public License (GPL), version 3
