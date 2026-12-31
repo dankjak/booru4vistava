@@ -24,6 +24,7 @@ export const UserInputToken = "%user%";
 export class ContentRetriever extends SourceSegmentedContentRetriever {
    get pageLength() { return 100; }
    get configuration() { return this.#configuration; }
+   get hostAppInfo() { return this.#hostAppInfo; }
 
    /** @protected */
    get isHomeQuery() { return this.query.trim().length === 0; }
@@ -34,9 +35,14 @@ export class ContentRetriever extends SourceSegmentedContentRetriever {
    #rateLimiter = new RateLimiter(1000);
    /** @readonly @type {TConfig} */
    #configuration;
+   /** @readonly @type {SourceHostAppInfo} */
+   #hostAppInfo;
 
    /** @type {string?} */
    #userInput = null;
+   /** @type {string?} */
+   #proxyUrl;
+
    /**
     * @typedef {import(
     * "../../../Dependencies/vistava.js/src/Components/TileGrid/Shared/TileValue.js")
@@ -44,12 +50,28 @@ export class ContentRetriever extends SourceSegmentedContentRetriever {
     */
 
    /**
+    * @typedef {import("../../../Dependencies/vistava.js/src/Shared/Source.js").SourceHostAppInfo} SourceHostAppInfo
+    */
+
+   /**
     * @param {string} query
     * @param {TConfig} configuration
+    * @param {SourceHostAppInfo} hostAppInfo
     */
-   constructor(query, configuration) {
+   constructor(query, configuration, hostAppInfo) {
       super(query);
       this.#configuration = configuration;
+      this.#hostAppInfo = hostAppInfo;
+
+      if (hostAppInfo.hostAppApiUrl != null) {
+         this.#proxyUrl = hostAppInfo.hostAppApiUrl;
+         if (!this.#proxyUrl.endsWith("/")) {
+            this.#proxyUrl += "/";
+         }
+         this.#proxyUrl += "proxy/page?url="
+      } else {
+         this.#proxyUrl = null;
+      }
    }
 
    /**
@@ -97,11 +119,16 @@ export class ContentRetriever extends SourceSegmentedContentRetriever {
          await this.showErrorDialogAsync(response.status, responseInfo);
          throw new Error(`The API request failed (code ${response.status})`);
       } else {
-         /** @type {TPost[]?} */
-         let responseJson = await response.json();
-         let tileValues = this.getPostsFromApiResponse(responseJson)
-            .map(i => this.convertEntryToTileValue(i)) ?? [];
-         return tileValues;
+         try {
+            /** @type {TPost[]?} */
+            let responseJson = await response.json();
+            let tileValues = this.getPostsFromApiResponse(responseJson)
+               .map(i => this.convertEntryToTileValue(i)) ?? [];
+            return tileValues;
+         } catch (error) {
+            await this.showErrorDialogAsync(-1, `${error}`);
+            throw new Error(`The API response was invalid or couldn't be processed. ${error}`);
+         }
       }
    }
 
@@ -207,6 +234,19 @@ export class ContentRetriever extends SourceSegmentedContentRetriever {
             `for the specified request (status ${status}).\nPlease try a different query or ` +
             `contact the extension developer for help if the error persists.${errorDetails}`,
             "Unknown error", ["OK"]);
+      }
+   }
+
+   /**
+    * @protected
+    * @param {string?} url 
+    * @returns {string?}
+    */
+   tryGetProxiedUrl(url) {
+      if (this.#proxyUrl != null && url != null) {
+         return `${this.#proxyUrl}${encodeURIComponent(url)}`;
+      } else {
+         return url;
       }
    }
 

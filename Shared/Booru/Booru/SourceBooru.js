@@ -49,7 +49,7 @@ export class SourceBooru extends SourceSegmented {
     * @returns {SourceSegmentedContentRetriever<TileValueInitializer?>}
     */
    createContentRetriever(query) {
-      return new this.#contentRetrieverConstructor(query, this.#configuration);
+      return new this.#contentRetrieverConstructor(query, this.#configuration, this.hostAppInfo);
    }
 }
 
