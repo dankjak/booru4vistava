@@ -2,8 +2,33 @@
 
 import { pack, cmd } from '7zip-min';
 import { existsSync, rmSync } from "fs";
-import { cp, mkdir, rm, rmdir } from 'fs/promises';
+import { cp, mkdir, readdir, rm, stat, utimes } from 'fs/promises';
 import { join } from "path";
+
+/**
+ * @param {string} path
+ * @param {Date} [now=new Date()] 
+ */
+async function setCurrentTimestampsAsync(path, now = new Date()) {
+   let entryStats = await stat(path);
+
+   if (entryStats.isDirectory()) {
+      for (let entryName of await readdir(path)) {
+         await setCurrentTimestampsAsync(join(path, entryName), now);
+      }
+   }
+
+   await utimes(path, now, now);
+}
+
+/**
+ * @param {string} sourcePath
+ * @param {string} targetPath
+ */
+async function copyWithCurrentTimestampsAsync(sourcePath, targetPath) {
+   await cp(sourcePath, targetPath, { recursive: true, dereference: true });
+   await setCurrentTimestampsAsync(targetPath);
+}
 
 const sourceDirectory = process.argv[2];
 const extensionIdentifier = process.argv[3];
@@ -61,30 +86,32 @@ try {
          throw new Error("Fragments from previous build found! Please remove \"dist/tmp\" and try again.");
       }
 
-      // Add the actual extension files into the bundle
-      await pack(join("..", expectedExtensionDefinitionFilePath), join("..", extensionBundleTargetFilePath));
-      // Add "-l" to resolve the symbolic link (might not work on Windows though)
-      await cmd(["a", "-l", join("..", extensionBundleTargetFilePath), join("..", expectedExtensionSourceDirectoryPath)]);
-
-      // Add the package.json/README.md file into the bundle (using the temporary "dist/tmp" directory)
+      // Add the extension files and package metadata into the temporary directory
       process.chdir(join("..", outputDirectory));
       await mkdir(tmpPath, { recursive: true });
-      await cp(join("..", packageFileName), join(tmpPath, packageFileName));
-      if (existsSync(join("..", readmeFileName))) {
-         await cp(join("..", readmeFileName), join(tmpPath, readmeFileName));
+      await copyWithCurrentTimestampsAsync(
+         join("..", expectedExtensionDefinitionFilePath),
+         join(tmpDirName, expectedExtensionDefinitionFileName)
+      );
+      for (const entryName of await readdir(join("..", expectedExtensionSourceDirectoryPath))) {
+         await copyWithCurrentTimestampsAsync(
+            join("..", expectedExtensionSourceDirectoryPath, entryName),
+            join(tmpPath, entryName)
+         );
       }
+      await copyWithCurrentTimestampsAsync(join("..", packageFileName), join(tmpPath, packageFileName));
+      if (existsSync(join("..", readmeFileName))) {
+         await copyWithCurrentTimestampsAsync(join("..", readmeFileName), join(tmpPath, readmeFileName));
+      }
+      await setCurrentTimestampsAsync(tmpPath);
       process.chdir(tmpDirName);
-      await pack(extensionIdentifier, join("..", bundleFileName));
+      await pack(expectedExtensionDefinitionFileName, join("..", bundleFileName));
+      await cmd(["a", join("..", bundleFileName), extensionIdentifier]);
 
-      // Remove temporary files created to get the package.json/README.md into the bundle
+      // Remove the temporary bundle contents
       try {
-         await rm(join(extensionIdentifier, packageFileName));
-         if (existsSync(join(extensionIdentifier, readmeFileName))) {
-            await rm(join(extensionIdentifier, readmeFileName));
-         }
-         await rmdir(extensionIdentifier);
          process.chdir("..");
-         await rmdir(tmpDirName);
+         await rm(tmpDirName, { recursive: true });
       } catch (error) {
          console.warn("Couldn't clean up temporary files! Please remove \"dist/tmp\" manually.");
       }
