@@ -1,0 +1,30 @@
+{
+   "moduleFileName": "safebooru/SourceSafebooru.js",
+   "configuration": {
+      "name": "safebooru",
+      "hostname": "safebooru.org",
+      "authentication": {
+         "user": "",
+         "apiKey": ""
+      },
+      "shortcuts": [
+         {
+            "label": "Search...",
+            "query": "%user%",
+            "hidden": false
+         },
+         {
+            "label": "Favorites",
+            "query": "fav:YOUR_USER_ID",
+            "hidden": true
+         },
+         {
+            "label": "Highest score",
+            "query": "sort:score",
+            "hidden": false
+         }
+      ],
+      "homeQuery": "",
+      "blacklist": ""
+   }
+}
