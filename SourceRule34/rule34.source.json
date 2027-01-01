@@ -1,0 +1,35 @@
+{
+   "moduleFileName": "rule34/SourceRule34.js",
+   "configuration": {
+      "name": "rule34",
+      "hostname": "api.rule34.xxx",
+      "authentication": {
+         "user": "",
+         "apiKey": ""
+      },
+      "shortcuts": [
+         {
+            "label": "Search...",
+            "query": "%user%",
+            "hidden": false
+         },
+         {
+            "label": "Favorites",
+            "query": "fav:YOUR_USER_ID",
+            "hidden": true
+         },
+         {
+            "label": "Highest score",
+            "query": "sort:score",
+            "hidden": false
+         },
+         {
+            "label": "Highest rating",
+            "query": "sort:rating",
+            "hidden": false
+         }
+      ],
+      "homeQuery": "rating:questionable sort:score",
+      "blacklist": ""
+   }
+}
