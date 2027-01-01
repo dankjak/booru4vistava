@@ -6,10 +6,13 @@
   "license": "GPL-3.0-or-later",
   "type": "module",
   "scripts": {
-    "build": "npm run build-e621 && npm run build-e926 && npm run build-danbooru",
+    "build": "npm run build-e621 && npm run build-e926 && npm run build-danbooru && npm run build-gelbooru && npm run build-safebooru && npm run build-rule34",
     "build-danbooru": "node ./build/bundle-extension.js SourceDanbooru danbooru",
     "build-e621": "node ./build/bundle-extension.js SourceE621 e621",
-    "build-e926": "node ./build/bundle-extension.js SourceE926 e926"
+    "build-e926": "node ./build/bundle-extension.js SourceE926 e926",
+    "build-gelbooru": "node ./build/bundle-extension.js SourceGelbooru gelbooru",
+    "build-safebooru": "node ./build/bundle-extension.js SourceSafebooru safebooru",
+    "build-rule34": "node ./build/bundle-extension.js SourceRule34 rule34"
   },
   "devDependencies": {
     "7zip-min": "^3.0.1"
