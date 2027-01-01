@@ -1,0 +1,20 @@
+title: booru4vistava
+description: A collection of Vistava extensions for browsing booru-style image boards.
+repository: dankjak/booru4vistava
+remote_theme: pages-themes/dinky@v0.2.0
+plugins:
+  - jekyll-remote-theme
+show_downloads: false
+downloads:
+  - name: Danbooru
+    url: https://github.com/dankjak/booru4vistava/releases/download/1.2.0/danbooru-1.2.0.vex.zip
+  - name: Gelbooru
+    url: https://github.com/dankjak/booru4vistava/releases/download/1.2.0/gelbooru-1.2.0.vex.zip
+  - name: rule34
+    url: https://github.com/dankjak/booru4vistava/releases/download/1.2.0/rule34-1.2.0.vex.zip
+  - name: Safebooru
+    url: https://github.com/dankjak/booru4vistava/releases/download/1.2.0/safebooru-1.2.0.vex.zip
+  - name: e621
+    url: https://github.com/dankjak/booru4vistava/releases/download/1.2.0/e621-1.2.0.vex.zip
+  - name: e926
+    url: https://github.com/dankjak/booru4vistava/releases/download/1.2.0/e926-1.2.0.vex.zip
