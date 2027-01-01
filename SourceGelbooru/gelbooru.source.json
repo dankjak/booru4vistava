@@ -1,0 +1,35 @@
+{
+   "moduleFileName": "gelbooru/SourceGelbooru.js",
+   "configuration": {
+      "name": "gelbooru",
+      "hostname": "gelbooru.com",
+      "authentication": {
+         "user": "",
+         "apiKey": ""
+      },
+      "shortcuts": [
+         {
+            "label": "Search...",
+            "query": "%user%",
+            "hidden": false
+         },
+         {
+            "label": "Favorites",
+            "query": "fav:YOUR_USER_ID",
+            "hidden": true
+         },
+         {
+            "label": "Highest score",
+            "query": "sort:score",
+            "hidden": false
+         },
+         {
+            "label": "Highest rating",
+            "query": "sort:rating",
+            "hidden": false
+         }
+      ],
+      "homeQuery": "",
+      "blacklist": ""
+   }
+}
