@@ -1,6 +1,6 @@
 {
   "name": "booru4vistava",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "author": "dankjak",
   "description": "Booru-based image board integration for Vistava",
   "license": "GPL-3.0-or-later",

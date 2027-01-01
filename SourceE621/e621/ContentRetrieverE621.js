@@ -6,7 +6,7 @@ import { ContentRetriever } from "./Booru/ContentRetriever.js";
 
 const apiEndpointPosts = "posts.json";
 const apiEndpointFavorites = "favorites.json";
-const headerUserAgent = "e621 extension for Vistava/1.0 (by dankjak)";
+const headerUserAgent = "e621 extension for Vistava/1.2 (by dankjak)";
 
 /**
  * @extends {ContentRetriever<Configuration, Post>}
