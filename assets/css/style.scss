@@ -3,10 +3,113 @@
 
 @import "{{ site.theme }}";
 
+:root {
+  color-scheme: dark;
+}
+
+body {
+  color: #D2CEC8;
+  background-color: #181A1B;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: #D2CEC8;
+}
+
+h1,
+h2,
+h3 {
+  border-bottom-color: #3a424c;
+}
+
+a {
+  color: #7db8ff;
+}
+
+blockquote {
+  border-left: 3px solid #596574;
+  color: #D2CEC8;
+}
+
+dl,
+dt,
+dd,
+dl p {
+  color: #D2CEC8;
+}
+
+hr {
+  background: #3a424c;
+}
+
+img {
+  border-color: #3a424c;
+}
+
+code,
+pre {
+  color: #D2CEC8;
+}
+
+pre {
+  background: #1b2026;
+  border-color: #3a424c;
+}
+
+span.kc {
+  color: #D2CEC8 !important;
+}
+
+.highlight {
+  background-color: transparent;
+}
+
+div.language-jsonc,
+div.language-json,
+div.language-text {
+  color: #D2CEC8;
+  background-color: #181A1B;
+
+  pre,
+  code,
+  span {
+    color: #D2CEC8;
+  }
+
+  pre {
+    background-color: #181A1B;
+  }
+
+  .nl {
+    color: #ff6161;
+  }
+
+  .s2 {
+    color: #ef3564;
+  }
+}
+
+th {
+  background: #252c34;
+  color: #D2CEC8;
+}
+
+td {
+  background: #1b2026;
+}
+
 header {
   width: 200px;
   padding: 34px 30px 22px 25px;
   margin: 30px 25px 0 0;
+  background-color: #141617;
+  border: none;
+  border-radius: 5px;
 }
 
 header li {
